@@ -2,6 +2,8 @@
 
 A virtual SOC lab for practicing endpoint telemetry collection, SPL searches, investigation and triage. The activity shown was generated in a controlled lab, not presented as evidence of a real intrusion.
 
+**[SOC-001 through SOC-010 screenshot gallery](soc-task-gallery.md)**
+
 ## Repository guide
 
 [Investigation report](investigation-report.md) | [Evidence register](evidence.md) | [Screenshots](screenshots/)
