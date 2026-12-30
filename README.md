@@ -2,6 +2,14 @@
 
 A virtual SOC lab for practicing endpoint telemetry collection, SPL searches, investigation and triage. The activity shown was generated in a controlled lab, not presented as evidence of a real intrusion.
 
+## Repository guide
+
+[Investigation report](investigation-report.md) | [Evidence register](evidence.md) | [Screenshots](screenshots/)
+
+## Objectives and workflow
+
+The lab practices collecting endpoint telemetry, searching and correlating events with SPL, reviewing suspicious behavior and documenting evidence. Searches and dashboard panels support manual investigation; they are not a production detection program.
+
 ## Architecture
 
 Windows 11 endpoint (Security logs and Sysmon) -> Splunk Universal Forwarder -> Ubuntu Server with Splunk Enterprise 10.4.3 -> SPL searches, saved reports and Dashboard Studio.
@@ -23,6 +31,10 @@ SOC-010 is a work-in-progress Dashboard Studio view with KPI, distribution, repo
 Validation and time filters remain incomplete. The SOC-009 panel is test-domain scoped; the ingestion-delay view shows a timestamp anomaly.
 
 The Splunk Free license does not provide scheduled alerting. The queue and severity distribution are not yet built.
+
+## Next steps
+
+Validate each report and time filter, investigate the timestamp anomaly, reconcile the SOC-009 test-domain scope, and develop the investigation queue and severity distribution.
 
 ## Screenshots
 
