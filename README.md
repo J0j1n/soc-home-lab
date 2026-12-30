@@ -1,0 +1,43 @@
+# SOC Home Lab: Security Monitoring and Detection
+
+A virtual SOC lab for practicing endpoint telemetry collection, SPL searches, investigation and triage. The activity shown was generated in a controlled lab, not presented as evidence of a real intrusion.
+
+## Architecture
+
+Windows 11 endpoint (Security logs and Sysmon) -> Splunk Universal Forwarder -> Ubuntu Server with Splunk Enterprise 10.4.3 -> SPL searches, saved reports and Dashboard Studio.
+
+The VMs run in Oracle VirtualBox. Kali Linux is available for testing; most simulations were performed on the Windows endpoint.
+
+## Telemetry and investigations
+
+Windows Security events support login, account and task investigations; Sysmon provides process, network, registry and DNS telemetry.
+
+SOC-001: system discovery; SOC-002: suspicious PowerShell; SOC-003: brute-force login; SOC-004: successful login after failures.
+
+SOC-005: account creation and privilege escalation; SOC-006: scheduled tasks; SOC-007: registry persistence; SOC-008: network connections; SOC-009: DNS activity.
+
+## Dashboard and limitations
+
+SOC-010 is a work-in-progress Dashboard Studio view with KPI, distribution, report-backed investigation and telemetry panels.
+
+Validation and time filters remain incomplete. The SOC-009 panel is test-domain scoped; the ingestion-delay view shows a timestamp anomaly.
+
+The Splunk Free license does not provide scheduled alerting. The queue and severity distribution are not yet built.
+
+## Screenshots
+
+**SOC-001: System discovery report**
+
+![SOC-001 saved report](screenshots/soc-001-system-discovery.png)
+
+**SOC-010: Dashboard overview**
+
+![SOC dashboard KPIs](screenshots/dashboard-kpis.png)
+
+![PowerShell and brute-force panels](screenshots/powershell-and-brute-force.png)
+
+[Browse all dashboard screenshots](screenshots/)
+
+**SOC-002: Encoded PowerShell search**
+
+![SOC-002 encoded PowerShell search](screenshots/soc-002-encoded-powershell.png)
