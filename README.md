@@ -41,3 +41,11 @@ The Splunk Free license does not provide scheduled alerting. The queue and sever
 **SOC-002: Encoded PowerShell search**
 
 ![SOC-002 encoded PowerShell search](screenshots/soc-002-encoded-powershell.png)
+
+**SOC-003: Brute-force login search**
+
+![SOC-003 brute-force search and result](screenshots/soc-003-brute-force-search.png)
+
+**SOC-004: Login after failures**
+
+![SOC-004 failure-to-success correlation](screenshots/soc-004-login-correlation.png)
