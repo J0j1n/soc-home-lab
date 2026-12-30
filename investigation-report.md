@@ -30,10 +30,34 @@ The captured search correlates Security Event IDs 4625 and 4624 in a five-minute
 
 The query labels this result High, but a lab success after failures does not prove unauthorized access. Confirm raw event order, identity and source and investigate subsequent activity; the label is not a production severity assessment.
 
+## SOC-001–004: Investigation workflow
+
+The screenshots show these steps: search Sysmon process creation for grouped discovery commands (001); extract encoded PowerShell and review process context (002); group Security 4625 failures by host, user and five-minute window (003); correlate 4625 failures with 4624 success for the lab account (004). Results and triage cautions are above. [Evidence gallery](soc-task-gallery.md).
+
+## SOC-005: Account and group changes
+
+**Steps:** Search Security Event 4732 for membership changes, extract actor, member and group, then correlate account creation (4720) with a membership event by account SID. **Result:** The captures show one test-group addition and a new account added to the local Users group; the query labels these Medium. Review the actor, group and authorization before treating a change as suspicious. [Screenshots](soc-task-gallery.md#soc-005-account-and-group-changes).
+
+## SOC-006: Scheduled task persistence
+
+**Steps:** Search Task Scheduler operational events for task and action execution, then search Security events for the task's lifecycle and actor. **Result:** The lab task shows task started and action started (notepad.exe), and Security events show creation and deletion. Investigate the task definition, command and owner before classifying persistence. [Screenshots](soc-task-gallery.md#soc-006-scheduled-task-persistence).
+
+## SOC-007: Registry persistence
+
+**Steps:** Search Sysmon registry events for the lab Run-key activity, inspect event type, image and target, then correlate registry activity with process creation. **Result:** The validation capture shows set and delete activity; a separate capture shows the process/registry correlation search. A Run-key change is a lead, not proof of malicious persistence; review the value, process and context. [Screenshots](soc-task-gallery.md#soc-007-registry-persistence).
+
+## SOC-008: Network connections
+
+**Steps:** Search Sysmon network connection events, extract process, source, destination and port, then group repeated connections and examine their timing. **Result:** The captures show network event records and a repeated-connection result with timing and a query-assigned severity. Repetition alone is not proof of command and control; compare the process and destination with expected lab activity. [Screenshots](soc-task-gallery.md#soc-008-network-connections).
+
+## SOC-009: DNS and process correlation
+
+**Steps:** Search Sysmon DNS events and correlate them with process creation using process identity, then review query names and process context. **Result:** The captures show DNS records and a process/DNS correlation result for lab test domains. The dashboard uses a test-domain-scoped report, not a general risk-scoring detection; broader coverage and validation remain open. [Screenshots](soc-task-gallery.md#soc-009-dns-and-process-correlation).
+
+## SOC-010: Centralized SOC monitoring dashboard
+
+**Steps:** Build KPI, timeline and event-distribution views in Splunk; add saved-report panels for SOC-001–008 and the test DNS correlation for 009; add telemetry health and ingestion-delay views. **Result:** The dashboard was saved with these panels. SOC-001–003 returned results in All time; the remaining panels and end-to-end behavior are not all validated. [Dashboard screenshots](soc-task-gallery.md#soc-010-centralized-soc-monitoring-dashboard).
+
 ## Disposition and next steps
 
-These are controlled exercises; no real-world impact, containment or eradication is asserted. The other cases are listed in the README, but detailed narratives and validation are not supplied by these four screenshots.
-
-The dashboard is in progress: SOC-009 is test-domain scoped, filters and end-to-end behavior remain unverified, and large positive and negative ingestion delays require timestamp investigation. Splunk Free has no scheduled alerting here.
-
-Validate timestamps and time zones against raw endpoint logs; verify forwarding and filters; normalize report fields before building an investigation queue and severity distribution; test each case end-to-end. Document false positives and scope before operational use.
+These are controlled exercises, not a confirmed intrusion. SOC-010 remains in progress: the investigation queue and severity distribution are unbuilt, time filters and end-to-end behavior are unverified, and large positive and negative ingestion delays require timestamp and time-zone investigation. Splunk Free has no scheduled alerting here. Validate raw events and each report, normalize fields, verify forwarding and filters, and document false positives before operational use.
