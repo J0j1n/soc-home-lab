@@ -10,6 +10,13 @@ These screenshots are point-in-time views from controlled lab exercises, not raw
 | E02 | [SOC-002 search](screenshots/soc-002-encoded-powershell.png) | Encoded PowerShell extraction and matching process context. |
 | E03 | [SOC-003 search](screenshots/soc-003-brute-force-search.png) | Event 4625 threshold search with six lab failures. |
 | E04 | [SOC-004 correlation](screenshots/soc-004-login-correlation.png) | A success after failures for the lab test account. |
+| E05 | [Group membership](screenshots/soc-005-group-membership.png), [account/group correlation](screenshots/soc-005-account-group-correlation.png) | Test-group addition and new account added to a local group. |
+| E06 | [Task action](screenshots/soc-006-task-action.png), [lifecycle](screenshots/soc-006-task-lifecycle.png) | Lab task start/action and creation/deletion events. |
+| E07 | [Registry validation](screenshots/soc-007-registry-validation.png), [process correlation](screenshots/soc-007-registry-process-correlation.png) | Run-key activity and correlation search. |
+| E08 | [Network events](screenshots/soc-008-network-events.png), [repeated connections](screenshots/soc-008-repeated-network-connections.png) | Connection records and timing summary. |
+| E09 | [DNS events](screenshots/soc-009-dns-events.png), [process/DNS correlation](screenshots/soc-009-process-dns-correlation.png) | Lab DNS records and process correlation; dashboard panel is test-domain scoped. |
+
+Additional context: [SOC-001 discovery search](screenshots/soc-001-discovery-search.png), [SOC-002 indicators](screenshots/soc-002-powershell-indicators.png), [SOC-003 failed events](screenshots/soc-003-failed-login-events.png), and [SOC-004 login timeline](screenshots/soc-004-login-timeline.png). The [gallery](soc-task-gallery.md) shows all task images together.
 
 ## Dashboard evidence (SOC-010)
 
