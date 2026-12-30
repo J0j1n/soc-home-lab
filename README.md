@@ -22,9 +22,20 @@ The VMs run in Oracle VirtualBox. Kali Linux is available for testing; most simu
 
 Windows Security events support login, account and task investigations; Sysmon provides process, network, registry and DNS telemetry.
 
-SOC-001: system discovery; SOC-002: suspicious PowerShell; SOC-003: brute-force login; SOC-004: successful login after failures.
+The following summarizes the observed lab results. See the [investigation report](investigation-report.md) for steps and triage, and the [evidence register](evidence.md) for individual captures.
 
-SOC-005: account creation and privilege escalation; SOC-006: scheduled tasks; SOC-007: registry persistence; SOC-008: network connections; SOC-009: DNS activity.
+| Task and screenshots | Observed result |
+| --- | --- |
+| [SOC-001: System discovery](soc-task-gallery.md#soc-001-system-discovery) | Saved report first row: nine executions, seven unique commands. |
+| [SOC-002: PowerShell](soc-task-gallery.md#soc-002-suspicious-powershell) | Encoded payload extracted with process context; encoding alone does not prove intent. |
+| [SOC-003: Failed logons](soc-task-gallery.md#soc-003-brute-force-login) | Six failures from a loopback source in the captured result. |
+| [SOC-004: Login correlation](soc-task-gallery.md#soc-004-login-correlation) | Six failures followed by a lab success from loopback; not proof of unauthorized access. |
+| [SOC-005: Account and group changes](soc-task-gallery.md#soc-005-account-and-group-changes) | Test-group addition and new account added to local Users; review actor and authorization. |
+| [SOC-006: Scheduled task](soc-task-gallery.md#soc-006-scheduled-task-persistence) | Lab task and action started; creation and deletion recorded. |
+| [SOC-007: Registry persistence](soc-task-gallery.md#soc-007-registry-persistence) | Run-key set and delete activity captured; process correlation searched. |
+| [SOC-008: Network connections](soc-task-gallery.md#soc-008-network-connections) | Network events and repeated connections with timing captured; repetition alone is not proof of command and control. |
+| [SOC-009: DNS correlation](soc-task-gallery.md#soc-009-dns-and-process-correlation) | DNS and process correlation captured for lab test domains; broader detection remains unvalidated. |
+| [SOC-010: Monitoring dashboard](soc-task-gallery.md#soc-010-centralized-soc-monitoring-dashboard) | Saved as work in progress; SOC-001–003 returned results in All time, with validation and panels still outstanding. |
 
 ## Dashboard and limitations
 
